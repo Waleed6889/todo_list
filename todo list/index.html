@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>To do list</h1>
+    <form>
+        <label for="task">Enter a task</label>
+        <input type="text" id="taskid" placeholder="Enter a task">
+        <button type="button" onclick="add_task()">Add</button>
+        <ul id="ulid"></ul>
+        <button type="button" onclick="delete_task()">delete</button>
+    </form>
+    <script>
+        function add_task() {
+            get_task=document.getElementById("taskid").value
+            if (get_task=="") {
+                alert("plz add a task")
+                return;
+            }
+           let li=document.createElement("li");
+           li.innerHTML=get_task
+           document.getElementById("ulid").appendChild(li)
+           document.getElementById("taskid").value=""   
+        }
+        function delete_task() {
+            document.getElementById("ulid").innerHTML="";
+        }
+    </script>
+</body>
+</html>
